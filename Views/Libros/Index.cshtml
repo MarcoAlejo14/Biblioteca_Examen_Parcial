@@ -1,0 +1,50 @@
+﻿@model IEnumerable<EP_Bliblioteca.Models.Libro>
+
+@{
+    ViewData["Title"] = "Listado de libros";
+}
+
+<div class="container-fluid mt-3">
+    <h3 class="mb-3">📚 Listado de libros</h3>
+
+    <div class="mb-3">
+        <a asp-action="Create" class="btn btn-primary btn-sm">
+            <span style="font-size: 12px;">🟦</span> Agregar libro
+        </a>
+    </div>
+
+    <table class="table table-hover" style="font-size: 14px;">
+        <thead>
+            <tr style="border-bottom: 2px solid #dee2e6;">
+                <th>Título</th>
+                <th>Publicación</th>
+                <th>Autor</th>
+                <th>Categoría</th>
+                <th class="text-center">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td>@item.Titulo</td>
+                    <td>@item.Publicacion</td>
+                    <td>@item.NombreAutor</td>
+                    <td>@item.NombreCategoria</td>
+                    <td class="text-end">
+                        <a asp-action="Edit" asp-route-id="@item.ID" class="text-decoration-none">📝Editar</a> |
+                        <a asp-action="Details" asp-route-id="@item.ID" class="text-decoration-none">🔍Detalles</a> |
+                        <a asp-action="Delete" asp-route-id="@item.ID" class="text-decoration-none">🗑️Eliminar</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="text-center p-4">
+        <p class="text-muted">No hay registros para mostrar.</p>
+    </div>
+}

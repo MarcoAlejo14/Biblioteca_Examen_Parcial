@@ -1,0 +1,56 @@
+﻿@model EP_Bliblioteca.Models.Libro
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<div class="container mt-4">
+    <h1>Crear Nuevo Libro</h1>
+    <hr />
+    <div class="row">
+        <div class="col-md-6">
+            <form asp-action="Create">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Titulo" class="control-label">Título del Libro</label>
+                    <input asp-for="Titulo" class="form-control" placeholder="Ingrese el título" />
+                    <span asp-validation-for="Titulo" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Publicacion" class="control-label">Año de Publicación</label>
+                    <input asp-for="Publicacion" class="form-control" type="number" />
+                    <span asp-validation-for="Publicacion" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="IdAutor" class="control-label">Autor</label>
+                    <select asp-for="IdAutor" class="form-select" asp-items="ViewBag.Autores">
+                        <option value="">-- Seleccione un Autor --</option>
+                    </select>
+                    <span asp-validation-for="IdAutor" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="IdCategoria" class="control-label">Categoría</label>
+                    <select asp-for="IdCategoria" class="form-select" asp-items="ViewBag.Categorias">
+                        <option value="">-- Seleccione una Categoría --</option>
+                    </select>
+                    <span asp-validation-for="IdCategoria" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mt-4">
+                    <input type="submit" value=" Guardar Libro" class="btn btn-success" />
+                    <a asp-action="Index" class="btn btn-secondary">Regresar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
